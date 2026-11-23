@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HPU (Herbal Pelangsing Ultimate) — Landing Page Resmi
 
-## Getting Started
+Landing page modern dan responsif untuk produk **HPU (Herbal Pelangsing Ultimate)**, dibangun menggunakan **Next.js 16 (App Router)**, **Tailwind CSS v4**, dan animasi interaktif **Motion**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 📂 Struktur Layout & Komponen Proyek
+
+Seluruh tampilan layout website ini berada di dalam folder `src/`:
+
+```text
+src/
+├── app/
+│   ├── layout.tsx         # [LAYOUT UTAMA] Mengatur font Poppins, metadata SEO, dan wrapper halaman
+│   ├── page.tsx           # [HALAMAN UTAMA] Menyusun urutan seluruh section landing page
+│   └── globals.css        # Konfigurasi Tailwind CSS v4, tema warna pink, dan animasi
+├── components/
+│   └── hpu/               # [KOMPONEN LAYOUT SECTION]
+│       ├── Navbar.tsx             # Header sticky & scroll progress bar
+│       ├── Hero.tsx               # Headline utama & tombol CTA
+│       ├── AboutProduct.tsx       # Foto resmi produk & spesifikasi
+│       ├── Certificates.tsx       # Dokumen Izin BPOM RI & Halal MUI (dengan modal zoom)
+│       ├── Benefits.tsx           # 7 Manfaat utama HPU
+│       ├── Testimonials.tsx       # Galeri foto testimoni asli pelanggan (dengan modal zoom)
+│       ├── Dosage.tsx             # Aturan minum & pantangan konsumsi
+│       ├── Footer.tsx             # Kontak WhatsApp, Facebook, dan Shopee
+│       └── FloatingWhatsApp.tsx   # Tombol WhatsApp melayang di pojok kanan bawah
+├── config/
+│   └── site.ts            # Data kontak, link Shopee, nomor WhatsApp, dan teks produk
+└── public/
+    ├── certificates/      # Foto dokumen izin resmi BPOM & sertifikat Halal MUI
+    ├── images/            # Foto kemasan botol resmi HPU
+    └── testimonials/      # Foto testimoni pelanggan asli
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Cara Menjalankan di Lokal
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Install dependensi:**
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. **Jalankan development server:**
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. Buka browser di **`http://localhost:3001`** (atau port yang aktif).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌐 Deployment (Hosting)
+Proyek ini otomatis terhubung dan ter-deploy secara live melalui **Vercel** setiap kali ada commit/push ke branch `main`.
