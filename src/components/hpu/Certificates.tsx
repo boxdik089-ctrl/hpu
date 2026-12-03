@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { X, ZoomIn } from "lucide-react";
+import { X, ZoomIn, ShieldCheck } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
 interface CertificateDoc {
   id: string;
+  tag: string;
   title: string;
   institution: string;
   docNumber: string;
@@ -17,16 +18,18 @@ interface CertificateDoc {
 const certificateList: CertificateDoc[] = [
   {
     id: "halal-mui",
+    tag: "Sertifikasi Halal",
     title: "Ketetapan Halal MUI",
-    institution: "Majelis Ulama Indonesia (MUI)",
+    institution: "Majelis Ulama Indonesia (LPPOM MUI)",
     docNumber: "No. LPPOM-0013023793012",
     image: "/certificates/sertifikat-halal-mui.jpg",
     aspect: "portrait",
   },
   {
     id: "bpom-ri",
-    title: "Izin Edar Resmi BPOM RI",
-    institution: "Badan Pengawas Obat dan Makanan (BPOM)",
+    tag: "Izin Edar Resmi",
+    title: "Surat Keputusan BPOM RI",
+    institution: "Badan Pengawas Obat dan Makanan RI",
     docNumber: "POM TR253007261",
     image: "/certificates/izin-resmi-bpom.jpg",
     aspect: "landscape",
@@ -36,108 +39,126 @@ const certificateList: CertificateDoc[] = [
 export function Certificates() {
   const [selectedDoc, setSelectedDoc] = useState<CertificateDoc | null>(null);
 
+  useEffect(() => {
+    if (!selectedDoc) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedDoc(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedDoc]);
+
   return (
-    <section id="legalitas" className="py-14 sm:py-20 px-4 sm:px-6 bg-pink-50/60 border-b border-pink-100 overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        {/* Section Header */}
+    <section
+      id="legalitas"
+      className="py-16 sm:py-24 px-4 sm:px-6 bg-[#FFFBF9] border-b border-[#F3DCE4]"
+    >
+      <div className="max-w-6xl mx-auto">
+        {/* Editorial Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-2xl mx-auto mb-10"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12"
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-pink-700 tracking-tight">
-            Legalitas &amp; Sertifikat Resmi
-          </h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="w-16 h-1 bg-pink-300 mx-auto rounded my-3 origin-center"
-          />
-          <p className="text-pink-800 text-xs sm:text-sm">
-            HPU telah terdaftar resmi di <strong>BPOM RI</strong> dan mengantongi sertifikat <strong>Halal MUI</strong>.
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1F6E43] inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Legalitas &amp; Keamanan
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#2D1221] mt-2">
+              Dokumen{" "}
+              <span className="italic font-normal text-[#BE185D]">
+                Resmi Terdaftar
+              </span>
+            </h2>
+          </div>
+          <p className="text-sm text-[#5A3649] max-w-md leading-relaxed">
+            Setiap kapsul HPU telah melewati uji kelayakan dan mengantongi izin
+            edar <strong>BPOM RI</strong> serta ketetapan{" "}
+            <strong>Halal MUI</strong>. Klik dokumen untuk membaca secara jelas.
           </p>
         </motion.div>
 
-        {/* Certificate Display Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        {/* Gallery Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {certificateList.map((doc, idx) => (
             <motion.div
               key={doc.id}
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.15, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -5, boxShadow: "0 12px 25px -4px rgba(236, 72, 153, 0.12)" }}
-              className="bg-white rounded-2xl p-5 border border-pink-200 shadow-sm flex flex-col justify-between transition-all"
+              transition={{
+                duration: 0.5,
+                delay: idx * 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="bg-white rounded-2xl p-5 sm:p-6 border border-[#F0D3DF] hover:border-[#D6336C] transition-colors duration-200 flex flex-col justify-between shadow-[0_12px_32px_-20px_rgba(74,14,46,0.16)]"
             >
               <div>
-                {/* Document Preview Box */}
-                <motion.div
+                {/* Document Frame */}
+                <button
+                  type="button"
                   onClick={() => setSelectedDoc(doc)}
-                  className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 cursor-pointer mb-4 flex items-center justify-center p-3 group hover:border-pink-300 transition-colors"
-                  title="Klik untuk melihat dokumen"
+                  className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden bg-[#F7EFF2] border border-[#EED9E2] cursor-pointer mb-5 flex items-center justify-center p-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]"
+                  aria-label={`Perbesar ${doc.title}`}
                 >
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    transition={{ duration: 0.25 }}
-                    className="relative max-w-full max-h-full bg-white rounded-md shadow-sm border border-slate-200 overflow-hidden flex items-center justify-center"
-                  >
+                  <div className="relative max-w-full max-h-full bg-white rounded-md shadow-md border border-slate-200/80 overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.02]">
                     <Image
                       src={doc.image}
                       alt={doc.title}
                       width={doc.aspect === "landscape" ? 520 : 360}
                       height={doc.aspect === "landscape" ? 375 : 540}
                       className="w-auto h-auto max-h-64 sm:max-h-72 max-w-full object-contain"
-                      sizes="(max-width: 768px) 100vw, 420px"
+                      sizes="(max-width: 768px) 100vw, 500px"
                     />
-                  </motion.div>
-
-                  {/* Zoom Overlay */}
-                  <div className="absolute inset-0 bg-pink-900/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <motion.span
-                      initial={{ scale: 0.8 }}
-                      whileHover={{ scale: 1.05 }}
-                      className="text-xs font-semibold text-white bg-pink-600 px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5"
-                    >
-                      <ZoomIn className="w-3.5 h-3.5" />
-                      Klik untuk Perbesar
-                    </motion.span>
                   </div>
-                </motion.div>
 
-                <h3 className="font-bold text-base text-pink-800 mb-1">
-                  {doc.title}
-                </h3>
-                <p className="text-xs font-semibold text-pink-600 font-mono mb-1">
-                  {doc.docNumber}
-                </p>
-                <p className="text-xs text-pink-900/70">
-                  {doc.institution}
-                </p>
+                  <div className="absolute inset-0 bg-[#2D1221]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                    <span className="text-xs font-semibold text-[#FFFBF9] bg-[#4A0E2E] px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5">
+                      <ZoomIn className="w-3.5 h-3.5" />
+                      Perbesar Dokumen
+                    </span>
+                  </div>
+                </button>
+
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F6E43]">
+                      {doc.tag}
+                    </span>
+                    <h3 className="font-serif text-xl font-semibold text-[#2D1221] mt-0.5">
+                      {doc.title}
+                    </h3>
+                    <p className="text-xs text-[#7A5267] mt-1">
+                      {doc.institution}
+                    </p>
+                  </div>
+                  <span className="text-xs font-mono font-semibold text-[#9D174D] bg-[#FDF4F6] border border-[#F3DCE4] px-2.5 py-1 rounded-lg shrink-0">
+                    {doc.docNumber}
+                  </span>
+                </div>
               </div>
 
-              {/* Card Action */}
-              <div className="pt-3 mt-3 border-t border-pink-100 flex items-center justify-end">
-                <motion.button
+              <div className="pt-4 mt-5 border-t border-[#F6E4EB] flex items-center justify-between">
+                <span className="text-xs text-[#1F6E43] font-medium">
+                  Dokumen Asli Terverifikasi
+                </span>
+                <button
                   type="button"
-                  whileHover={{ scale: 1.04, x: 2 }}
-                  whileTap={{ scale: 0.96 }}
                   onClick={() => setSelectedDoc(doc)}
-                  className="text-xs font-bold text-pink-600 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-3.5 py-1.5 rounded-full transition"
+                  className="text-xs font-semibold text-[#4A0E2E] hover:text-[#BE185D] transition-colors cursor-pointer"
                 >
                   Buka Surat Lengkap →
-                </motion.button>
+                </button>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Lightbox Modal with AnimatePresence */}
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {selectedDoc && (
           <motion.div
@@ -145,44 +166,41 @@ export function Certificates() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+            className="fixed inset-0 z-50 bg-[#2D1221]/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
             onClick={() => setSelectedDoc(null)}
             role="dialog"
             aria-modal="true"
+            aria-label={selectedDoc.title}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 15 }}
-              transition={{ type: "spring", stiffness: 320, damping: 25 }}
-              className="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl relative border border-slate-200"
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ type: "spring", stiffness: 320, damping: 26 }}
+              className="bg-[#FFFBF9] rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-[#F0D3DF]"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header */}
-              <div className="px-5 py-3.5 border-b border-pink-100 flex items-center justify-between bg-white">
+              <div className="px-5 py-4 border-b border-[#F3DCE4] flex items-center justify-between">
                 <div>
-                  <h3 className="font-bold text-sm sm:text-base text-pink-800">
+                  <h3 className="font-serif font-semibold text-base sm:text-lg text-[#2D1221]">
                     {selectedDoc.title}
                   </h3>
-                  <p className="text-xs text-pink-600 font-mono">
+                  <p className="text-xs text-[#9D174D] font-mono">
                     {selectedDoc.docNumber}
                   </p>
                 </div>
 
-                <motion.button
+                <button
                   type="button"
-                  whileHover={{ rotate: 90, scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
                   onClick={() => setSelectedDoc(null)}
-                  className="w-8 h-8 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-700 flex items-center justify-center transition"
-                  aria-label="Tutup"
+                  className="w-8 h-8 rounded-full bg-[#FDF4F6] hover:bg-[#FCE7F0] text-[#4A0E2E] flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Tutup pratinjau"
                 >
                   <X className="w-4 h-4" />
-                </motion.button>
+                </button>
               </div>
 
-              {/* Document Image */}
-              <div className="relative w-full flex-1 min-h-[50vh] max-h-[72vh] bg-slate-100 p-3 sm:p-6 overflow-y-auto flex items-center justify-center">
+              <div className="relative w-full flex-1 min-h-[50vh] max-h-[72vh] bg-[#F4ECEF] p-3 sm:p-6 overflow-y-auto flex items-center justify-center">
                 <div className="relative bg-white shadow-lg rounded-lg p-2 sm:p-4 border border-slate-200 max-w-full">
                   <Image
                     src={selectedDoc.image}
@@ -195,20 +213,17 @@ export function Certificates() {
                 </div>
               </div>
 
-              {/* Footer */}
-              <div className="px-5 py-3 bg-white border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-pink-900/70">
+              <div className="px-5 py-3.5 bg-[#FFFBF9] border-t border-[#F3DCE4] flex items-center justify-between">
+                <span className="text-xs text-[#5A3649]">
                   {selectedDoc.institution}
                 </span>
-                <motion.button
+                <button
                   type="button"
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
                   onClick={() => setSelectedDoc(null)}
-                  className="px-4 py-1.5 text-xs font-semibold text-white bg-pink-500 hover:bg-pink-600 rounded-full transition shadow-xs"
+                  className="px-4 py-1.5 text-xs font-semibold text-[#FFFBF9] bg-[#4A0E2E] hover:bg-[#7A123E] rounded-full transition-colors cursor-pointer"
                 >
                   Tutup
-                </motion.button>
+                </button>
               </div>
             </motion.div>
           </motion.div>

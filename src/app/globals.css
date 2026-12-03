@@ -1,46 +1,60 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-poppins), system-ui, -apple-system, sans-serif;
-  --color-pink-50: #fdf2f8;
-  --color-pink-100: #fce7f3;
-  --color-pink-200: #fbcfe8;
-  --color-pink-300: #f472b6;
-  --color-pink-400: #f43f5e;
-  --color-pink-500: #ec4899;
-  --color-pink-600: #db2777;
-  --color-pink-700: #be185d;
-  --color-pink-800: #9d174d;
-  --color-pink-900: #831843;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+
+  /* Botanical Rose & Cream Luxury Wellness Palette */
+  --color-cream-50: #fffbf9;
+  --color-cream-100: #fdf4f6;
+  --color-cream-200: #f8e5ea;
+
+  --color-rose-50: #fff1f5;
+  --color-rose-100: #fce7f0;
+  --color-rose-200: #f7c9dc;
+  --color-rose-300: #ee9bbd;
+  --color-rose-400: #e06396;
+  --color-rose-500: #d6336c;
+  --color-rose-600: #be185d;
+  --color-rose-700: #9d174d;
+  --color-rose-800: #7a123e;
+  --color-rose-900: #4a0e2e;
+  --color-rose-950: #2d1221;
+
+  --color-herb-50: #eff8f3;
+  --color-herb-100: #d7efe2;
+  --color-herb-600: #1f6e43;
+  --color-herb-700: #185534;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-@keyframes blob {
+@keyframes marquee {
   0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -40px) scale(1.08);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.92);
+    transform: translateX(0%);
   }
   100% {
-    transform: translate(0px, 0px) scale(1);
+    transform: translateX(-50%);
   }
 }
 
-.animate-blob {
-  animation: blob 7s infinite ease-in-out;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
 }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }

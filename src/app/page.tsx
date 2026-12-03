@@ -10,35 +10,19 @@ import { FloatingWhatsApp } from "@/components/hpu/FloatingWhatsApp";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-pink-50 text-pink-900 font-sans">
-      {/* 1. Header Navigation */}
+    <div className="min-h-screen flex flex-col bg-[#FFFBF9] text-[#2D1221] font-sans">
       <HpuNavbar />
 
-      {/* Main Content Area */}
       <main className="flex-1">
-        {/* 2. Hero Section */}
         <Hero />
-
-        {/* 3. Penjelasan & Deskripsi Produk HPU */}
         <AboutProduct />
-
-        {/* 4. Fitur Bukti Dokumen Surat Izin BPOM & Sertifikat Halal MUI */}
         <Certificates />
-
-        {/* 5. Manfaat Section */}
         <Benefits />
-
-        {/* 6. Foto Testimoni Section */}
         <Testimonials />
-
-        {/* 7. Aturan Minum & Dosis Section */}
         <Dosage />
       </main>
 
-      {/* 8. Footer Section */}
       <HpuFooter />
-
-      {/* 9. Floating WhatsApp Button */}
       <FloatingWhatsApp />
     </div>
   );

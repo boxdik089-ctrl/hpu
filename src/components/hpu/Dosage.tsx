@@ -2,102 +2,146 @@
 
 import React from "react";
 import { motion } from "motion/react";
+import { Clock, AlertTriangle, Ban } from "lucide-react";
+
+const dosageCards = [
+  {
+    num: "01",
+    audience: "Untuk Pemula",
+    dose: "1",
+    unit: "Kapsul / Hari",
+    timing: "Diminum 30 menit sebelum makan pagi dengan air putih hangat.",
+  },
+  {
+    num: "02",
+    audience: "Ibu Menyusui",
+    dose: "1",
+    unit: "Kapsul / Hari",
+    timing: "Diminum setelah makan pagi dengan air putih hangat.",
+  },
+];
+
+const pantanganList = [
+  "Minuman Dingin / Es",
+  "Kopi & Kafein",
+  "Minuman Bersoda",
+  "Buah Durian",
+  "Air Kelapa",
+  "Makanan & Minuman Manis",
+];
 
 export function Dosage() {
   return (
-    <section id="aturan-minum" className="bg-pink-500 py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
+    <section
+      id="aturan-minum"
+      className="bg-[#4A0E2E] text-[#FFFBF9] py-16 sm:py-24 px-4 sm:px-6"
+    >
       <div className="max-w-5xl mx-auto">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-10 sm:mb-14"
+          className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-2">
-            Aturan Minum &amp; Dosis
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#EE9BBD]">
+            Panduan Konsumsi
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FFFBF9] mt-2">
+            Aturan Minum{" "}
+            <span className="italic font-normal text-[#F7C9DC]">
+              &amp; Dosis
+            </span>
           </h2>
-          <p className="text-pink-100 text-base sm:text-lg">
-            Ikuti petunjuk penggunaan untuk hasil maksimal
+          <p className="text-sm sm:text-base text-[#FCE7F0]/80 mt-3 leading-relaxed">
+            Ikuti jadwal konsumsi berikut secara teratur agar penyerapan herbal
+            bekerja maksimal.
           </p>
         </motion.div>
 
-        {/* 2 Dosage Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-10">
-          {/* Card 1: Untuk Pemula */}
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6, boxShadow: "0 15px 30px -5px rgba(0, 0, 0, 0.2)" }}
-            className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg transition-all"
-          >
-            <h3 className="text-2xl font-bold text-pink-700 mb-4">
-              Untuk Pemula
-            </h3>
-            <div className="space-y-2 text-pink-900 font-medium text-lg">
-              <p className="flex items-center gap-3">
-                <motion.span
-                  whileHover={{ scale: 1.2, rotate: -5 }}
-                  transition={{ type: "spring", stiffness: 350, damping: 10 }}
-                  className="inline-block text-pink-500 text-3xl font-bold cursor-default"
-                >
-                  1
-                </motion.span>
-                Kapsul / Hari
-              </p>
-              <p className="text-sm text-pink-700 opacity-80">
-                (Diminum 30 menit sebelum makan pagi)
-              </p>
-            </div>
-          </motion.div>
+        {/* 2 Editorial Ritual Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          {dosageCards.map((card, idx) => (
+            <motion.div
+              key={card.num}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.5,
+                delay: idx * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="bg-[#FFFBF9] text-[#2D1221] rounded-3xl p-7 sm:p-8 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.4)] flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-serif italic text-2xl text-[#D6336C]">
+                    {card.num}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9D174D] bg-[#FDF4F6] border border-[#F3DCE4] px-3 py-1 rounded-full">
+                    Dosis Harian
+                  </span>
+                </div>
 
-          {/* Card 2: Ibu Menyusui */}
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6, boxShadow: "0 15px 30px -5px rgba(0, 0, 0, 0.2)" }}
-            className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg transition-all"
-          >
-            <h3 className="text-2xl font-bold text-pink-700 mb-4">
-              Ibu Menyusui
-            </h3>
-            <div className="space-y-2 text-pink-900 font-medium text-lg">
-              <p className="flex items-center gap-3">
-                <motion.span
-                  whileHover={{ scale: 1.2, rotate: 5 }}
-                  transition={{ type: "spring", stiffness: 350, damping: 10 }}
-                  className="inline-block text-pink-500 text-3xl font-bold cursor-default"
-                >
-                  1
-                </motion.span>
-                Kapsul / Hari
-              </p>
-              <p className="text-sm text-pink-700 opacity-80">
-                (Diminum setelah makan pagi)
-              </p>
-            </div>
-          </motion.div>
+                <h3 className="font-serif text-2xl font-semibold text-[#2D1221] mb-4">
+                  {card.audience}
+                </h3>
+
+                <div className="flex items-baseline gap-2.5 pb-5 mb-5 border-b border-[#F3DCE4]">
+                  <span className="font-serif text-5xl font-bold text-[#BE185D] leading-none">
+                    {card.dose}
+                  </span>
+                  <span className="text-base font-semibold text-[#5A3649]">
+                    {card.unit}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-2.5 text-sm text-[#5A3649] leading-relaxed">
+                <Clock className="w-4 h-4 text-[#BE185D] shrink-0 mt-0.5" />
+                <p>{card.timing}</p>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Warning Box */}
+        {/* Pantangan Panel */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="bg-white border-l-8 border-pink-700 rounded-r-2xl p-6 shadow-md"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="bg-[#360921] border border-[#7A2450] rounded-3xl p-6 sm:p-8"
         >
-          <h4 className="text-lg sm:text-xl font-bold text-pink-800 mb-2">
-            PANTANGAN KHUSUS
-          </h4>
-          <p className="text-pink-900 font-medium text-sm sm:text-base leading-relaxed">
-            Selama konsumsi HPU, <span className="font-bold text-pink-700 underline">dilarang keras</span> mengonsumsi:{" "}
-            Es, Kopi, Soda, Durian, Air Kelapa, serta Makanan &amp; Minuman Manis.
+          <div className="flex items-center gap-2.5 mb-3">
+            <AlertTriangle className="w-5 h-5 text-[#F7C9DC] shrink-0" />
+            <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#FFFBF9]">
+              Pantangan Khusus Selama Konsumsi
+            </h3>
+          </div>
+
+          <p className="text-sm text-[#FCE7F0]/80 leading-relaxed mb-6">
+            Selama mengonsumsi HPU,{" "}
+            <strong className="text-[#FFFBF9] underline decoration-[#E06396] underline-offset-4">
+              hindari sepenuhnya
+            </strong>{" "}
+            makanan dan minuman di bawah ini agar hasil penurunan berat badan
+            tidak terhambat:
           </p>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {pantanganList.map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-2.5 bg-[#4A0E2E]/80 border border-[#6E1E47] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#FCE7F0]"
+              >
+                <Ban className="w-3.5 h-3.5 text-[#EE9BBD] shrink-0" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
