@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Leaf, Menu, X } from "lucide-react";
-import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 
 const navLinks = [
   { href: "#hero", label: "Beranda" },
@@ -19,13 +19,6 @@ export function HpuNavbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -34,15 +27,7 @@ export function HpuNavbar() {
   }, []);
 
   return (
-    <>
-      {/* Subtle Top Reading Progress Bar */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#D6336C] via-[#BE185D] to-[#4A0E2E] origin-left z-50 pointer-events-none"
-      />
-
-      {/* Floating Editorial Pill Navbar */}
-      <header className="fixed top-3 sm:top-4 inset-x-3 sm:inset-x-6 z-40 pointer-events-none">
+    <header className="fixed top-3 sm:top-4 inset-x-3 sm:inset-x-6 z-40 pointer-events-none">
         <div
           className={`pointer-events-auto max-w-6xl mx-auto rounded-2xl sm:rounded-full transition-all duration-300 ${
             scrolled
@@ -124,6 +109,5 @@ export function HpuNavbar() {
           </AnimatePresence>
         </div>
       </header>
-    </>
   );
 }
